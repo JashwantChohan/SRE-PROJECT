@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<script src="/static/libs/jquery-validation-plugin/jquery.validate.min.js"></script>
+<script src="/static/libs/jquery-validation-plugin/validate.messages_ru.js"></script>
+
+<link rel="stylesheet" href="/static/libs/select2/select2.css"/>
+<script src="/static/libs/select2/select2.js"></script>
+<script src="/static/libs/select2/select2_locale_ru.js"></script>
+
+<script src="/static/js/request_view_general.js"></script>
+<script src="/static/js/request_view.js"></script>
+<script src="/static/js/request.js"></script>
+<script>
+  var item_names_in_boxes = jQuery.parseJSON('{{ item_names_in_boxes|safe }}')
+  var boxes = jQuery.parseJSON('{{ boxes|safe }}');
+  var request_type = {{ request_type.pk }};
+  var packet_items = jQuery.parseJSON('{{ packet_items|safe }}');
+  var person_id = {{ person.pk }};
+  var packet_id = {{ packet_id }};
+  var request_type_text = '{{ request_type.name }}';
+  var user = '{{ user.get_full_name }}';
+  var date = '{{ date|date:"j.n.Y H:i" }}';
+  var person_name = '{{ person.name }}';
+</script>
+<h1 class="text-center">Просмотр заявки</h1>
+<dl class="dl-horizontal">
+  <dt>Тип Заявки</dt>
+  <dd>{{ request_type.name }}</dd>
+  <dt>Дата</dt>
+  <dd>{{ date|date:"j.n.Y H:i" }}</dd>
+  <dt>Лицо</dt>
+  <dd>{{ person.name }}</dd>
+</dl>
+<form enctype="multipart/form-data" action="" method="POST" id="request">
+    {% csrf_token %}
+    <br>
+    <p><a id="add_item" href="#" onclick="add_item()"></a></p>
+    <div class="control-group">
+      <div class="controls">
+        <input type="button" value="Печать" onclick="print_request()" class="btn">
+      </div>
+    </div>
+    <input type="hidden" id="delete" name="delete" value="0"/>
+</form>
+
+<div id="to-print"></div>
+
+{% endblock %}

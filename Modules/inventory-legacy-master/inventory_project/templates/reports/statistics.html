@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% load bootstrap_toolkit %}
+
+{% block content %}
+
+<script src="/static/js/date.js"></script>
+<script src="/static/libs/datepicker_ru.js"></script>
+<script>
+  function reset_form() {
+    $('#id_user').val('');
+    $('#id_period').val('7');
+    $('#id_date_from').val('{{ dates_initial.0 }}');
+    $('#id_date_to').val('{{ dates_initial.1 }}');
+  }
+</script>
+<h1 class="text-center">Отчёт о статистике расхода материалов</h1>
+<form enctype="multipart/form-data" action="" method="POST" id="receipt" class="form-horizontal">
+  {% csrf_token %}
+  {{ form|as_bootstrap }}
+  <div class="control-group">
+    <div class="controls">
+        <input type="submit" value="Сформировать" class="btn btn-primary">
+        <input type="button" value="Сбросить" onclick="reset_form()" class="btn">
+        <input type="button" value="Печать" onclick="window.print()" class="btn">
+    </div>
+  </div>
+</form>
+
+{% if items %}
+<div id="to-print">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Наименование</th>
+        <th>Израсходовано</th>
+        <th>Расход в период</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+      <tr>
+          <td>{{ item.0 }}</td>
+          <td>{{ item.1 }}</td>
+          <td>{{ item.2 }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+
+{% endblock %}
