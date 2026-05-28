@@ -2,7 +2,7 @@
 import json
 from collections import defaultdict
 #import chromelogger as console
-import PyICU
+# import PyICU
 from operator import itemgetter
 from django.shortcuts import redirect
 from inventory.models import (Item, Box, InventoryItem, Movement, Packet,
