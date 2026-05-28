@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 const User = require('../models/user');
@@ -52,7 +52,7 @@ exports.logIn = (req, res, next) => {
                         email: email,
                         userId: userId
                     },
-                    process.env.JWT_KEY,
+                    "secret",
                     {
                         expiresIn: "1h"
                     }

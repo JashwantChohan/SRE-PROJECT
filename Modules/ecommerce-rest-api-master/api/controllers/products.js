@@ -104,11 +104,22 @@ exports.deleteOneProduct = (req, res, next) => {
 		});
 };
 
+// just made changes here to test the commit and push functionality of git. This function is not being used anywhere in the code. It is just for testing purpose.
+
+// function createProduct(req) {
+// 	return new Product({
+// 		_id: new mongoose.Types.ObjectId(),
+// 		name: req.body.name,
+// 		price: req.body.price,
+// 		productImage: req.file.path
+// 	});
+// }
+
 function createProduct(req) {
 	return new Product({
 		_id: new mongoose.Types.ObjectId(),
 		name: req.body.name,
 		price: req.body.price,
-		productImage: req.file.path
+		productImage: "no-image"
 	});
 }

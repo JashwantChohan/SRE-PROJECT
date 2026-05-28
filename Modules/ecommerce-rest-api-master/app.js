@@ -7,7 +7,15 @@ const productRoutes = require('./api/routes/products');
 const orderRoutes = require('./api/routes/orders');
 const userRoutes = require('./api/routes/user');
 
-mongoose.connect(process.env.MONGO_URL_DEV);
+// mongoose.connect(process.env.MONGO_URL_DEV);
+
+mongoose.connect(
+  "mongodb://127.0.0.1:27017/central_ecommerce",
+  {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+  }
+);
 
 const app = express();
 // Log request data

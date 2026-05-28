@@ -11,12 +11,12 @@ exports.getAllOrders = (req, res, next) => {
         .then(orders => {
             res.status(200).json({
                 count: orders.length,
-                orders: orders
+                orders: orders,
             });
         })
         .catch(error => {
             next(error);
-        })
+        });
 };
 
 exports.createOneOrder = (req, res, next) => {

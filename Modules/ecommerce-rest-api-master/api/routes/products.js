@@ -42,4 +42,15 @@ router.patch('/:productId', checkAuth,  ProductsController.updateOneProduct);
 
 router.delete('/:productId', checkAuth, ProductsController.deleteOneProduct);
 
+
+// router.get('/', ProductsController.getAllProducts);
+
+// router.post('/', ProductsController.createOneProduct);
+
+// router.get('/:productId', ProductsController.getOneProduct);
+
+// router.patch('/:productId', ProductsController.updateOneProduct);
+
+// router.delete('/:productId', ProductsController.deleteOneProduct);
+
 module.exports = router;
