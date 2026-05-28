@@ -66,19 +66,24 @@ MEDIA_URL = '/media/'
 # Don't put anything in this directory yourself; store your static files
 # in apps' "static/" subdirectories and in STATICFILES_DIRS.
 # Example: "/var/www/example.com/static/"
-STATIC_ROOT = BASE_DIR + '/static/'
+STATIC_ROOT = ''
+
+STATICFILES_DIRS = (
+    BASE_DIR + '/static',
+    DJANGO_DIR + '/contrib/admin/static',
+)
 
 # URL prefix for static files.
 # Example: "http://example.com/static/", "http://static.example.com/"
 STATIC_URL = '/static/'
 
-# Additional locations of static files
-STATICFILES_DIRS = (
-    # Put strings here, like "/home/html/static" or "C:/www/django/static".
-    # Always use forward slashes, even on Windows.
-    # Don't forget to use absolute paths, not relative paths.
-    DJANGO_DIR + '/contrib/admin/static',
-)
+# # Additional locations of static files
+# STATICFILES_DIRS = (
+#     # Put strings here, like "/home/html/static" or "C:/www/django/static".
+#     # Always use forward slashes, even on Windows.
+#     # Don't forget to use absolute paths, not relative paths.
+#     DJANGO_DIR + '/contrib/admin/static',
+# )
 
 # List of finder classes that know how to find static files in
 # various locations.
@@ -179,4 +184,4 @@ LOGIN_REDIRECT_URL = '/'
 LOGIN_URL = '/login/'
 SESSION_SAVE_EVERY_REQUEST = True
 FORMAT_DATE = '%d.%m.%Y'
-START_DATE = '2020-01-01'
+START_DATE = '01.01.2020'

@@ -1,4 +1,6 @@
 from django.conf.urls import patterns, include, url
+from django.conf import settings
+from django.conf.urls.static import static
 
 # Uncomment the next two lines to enable the admin:
 from django.contrib import admin
@@ -30,9 +32,12 @@ urlpatterns = patterns(
     url(r'^stocktaking/list/$', 'inventory.views.stocktaking_list'),
     url(r'^stocktaking/process/(?P<box_id>\d+)?$', 'inventory.views.stocktaking_process'),
 
-    # Uncomment the admin/doc line below to enable admin documentation:
+    # Admin docs
     url(r'^admin/doc/', include('django.contrib.admindocs.urls')),
 
-    # Uncomment the next line to enable the admin:
+    # Admin panel
     url(r'^admin/', include(admin.site.urls)),
 )
+
+# Static files
+urlpatterns += static(settings.STATIC_URL, document_root='static')
