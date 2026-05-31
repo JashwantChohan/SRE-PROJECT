@@ -9,4 +9,9 @@ router.get(
     MigrationController.migrateProducts
 );
 
+router.get(
+    '/inventory',
+    MigrationController.migrateInventory
+);
+
 module.exports = router;

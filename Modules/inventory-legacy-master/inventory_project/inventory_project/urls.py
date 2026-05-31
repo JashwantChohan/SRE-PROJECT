@@ -32,6 +32,9 @@ urlpatterns = patterns(
     url(r'^stocktaking/list/$', 'inventory.views.stocktaking_list'),
     url(r'^stocktaking/process/(?P<box_id>\d+)?$', 'inventory.views.stocktaking_process'),
 
+    # API
+    url(r'^api/boxes/$', 'inventory.views.api_boxes'),
+
     # Admin docs
     url(r'^admin/doc/', include('django.contrib.admindocs.urls')),
 

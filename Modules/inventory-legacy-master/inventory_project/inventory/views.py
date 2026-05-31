@@ -17,6 +17,8 @@ from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required, permission_required
 from django.conf import settings
 from annoying.decorators import ajax_request, render_to
+from django.http import HttpResponse
+import json
 
 generic_permission = 'inventory.add_item'
 
@@ -780,3 +782,22 @@ def requests_list_processed(request):
     # returns dates_initial because it's more convinient for js form reset
     return {'form': form, 'items': items,
             'dates_initial': get_dates_initial(load_dates_initial())}
+
+
+def api_boxes(request):
+
+    data = []
+
+    for box in Box.objects.all():
+
+        data.append({
+            'id': box.id,
+            'name': box.name,
+            'box_type': box.box_type.name,
+            'network': box.network.name
+        })
+
+    return HttpResponse(
+        json.dumps(data),
+        content_type='application/json'
+    )
