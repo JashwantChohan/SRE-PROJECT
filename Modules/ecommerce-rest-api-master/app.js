@@ -21,6 +21,11 @@ const app = express();
 // Log request data
 app.use(morgan('dev'));
 
+const migrationRoutes =
+require('./api/routes/migration');
+
+app.use('/migration', migrationRoutes);
+
 // Setup static files path
 app.use('/uploads', express.static('uploads'));
 

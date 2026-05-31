@@ -32,25 +32,14 @@ const upload = multer({
 
 const ProductsController = require('../controllers/products');
 
-router.get('/', checkAuth, ProductsController.getAllProducts);
+router.get('/', ProductsController.getAllProducts);
 
-router.post('/', checkAuth, upload.single('productImage'), ProductsController.createOneProduct);
+router.post('/', upload.single('productImage'), ProductsController.createOneProduct);
 
-router.get('/:productId', checkAuth, ProductsController.getOneProduct);
+router.get('/:productId', ProductsController.getOneProduct);
 
-router.patch('/:productId', checkAuth,  ProductsController.updateOneProduct);
+router.patch('/:productId',  ProductsController.updateOneProduct);
 
-router.delete('/:productId', checkAuth, ProductsController.deleteOneProduct);
-
-
-// router.get('/', ProductsController.getAllProducts);
-
-// router.post('/', ProductsController.createOneProduct);
-
-// router.get('/:productId', ProductsController.getOneProduct);
-
-// router.patch('/:productId', ProductsController.updateOneProduct);
-
-// router.delete('/:productId', ProductsController.deleteOneProduct);
+router.delete('/:productId', ProductsController.deleteOneProduct);
 
 module.exports = router;
